@@ -1,0 +1,53 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'content_item.dart';
+
+// **************************************************************************
+// TypeAdapterGenerator
+// **************************************************************************
+
+class ContentItemAdapter extends TypeAdapter<ContentItem> {
+  @override
+  final int typeId = 1;
+
+  @override
+  ContentItem read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return ContentItem(
+      id: fields[0] as String,
+      title: fields[1] as String,
+      isMovie: fields[2] as bool,
+      posterUrl: fields[3] as String,
+      watched: fields[4] as bool,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, ContentItem obj) {
+    writer
+      ..writeByte(5)
+      ..writeByte(0)
+      ..write(obj.id)
+      ..writeByte(1)
+      ..write(obj.title)
+      ..writeByte(2)
+      ..write(obj.isMovie)
+      ..writeByte(3)
+      ..write(obj.posterUrl)
+      ..writeByte(4)
+      ..write(obj.watched);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ContentItemAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
